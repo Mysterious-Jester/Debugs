@@ -1,0 +1,69 @@
+// The two senior class homerooms at Littleville High School
+// are having a fundraising drive for the prom. Each time a student
+// solicits a contribution, a record is created with the
+// student's name and the value. Two files have been created for
+// Homeroom A and Homeroom B. Each file is sorted in contribution
+// value order from highest to lowest. This program merges the two files.
+start
+   Declarations
+      string RoomAName
+      num RoomAValue
+      string RoomBName
+      num RoomBValue
+      string BothFilesDone = "N"
+      num HIGH_VALUE = 999999
+      InputFile RoomAFile
+      InputFile RoomBFile
+      OutputFile MergedFile
+   getReady()
+   while BothFilesDone = "N"
+      detailLoop()
+   endwhile
+   allDone()
+stop
+
+getReady()  
+   open RoomAFile "RoomAFile.dat"
+   open RoomBFile "RoomBFile.dat"
+   open MergedFile "MergedFile.dat"
+   readA()
+   readB()
+   checkBoth()
+return
+
+readA()
+   input RoomAName, RoomAValue from RoomAFile
+   if eof then
+      RoomAValue = HIGH_VALUE
+   endif
+return
+
+readB()
+   input RoomBName, RoomBValue from RoomBFile
+   if eof then
+      RoomBValue = HIGH_VALUE
+   endif
+return
+
+checkBoth()
+   if RoomAValue = HIGH_VALUE AND RoomBValue = HIGH_VALUE then
+      bothFilesDone = "Y"
+   endif
+return
+
+detailLoop()
+   if RoomAValue > RoomBValue then
+      output RoomBName, RoomBValue to mergedFile
+      readB()
+   else
+      output RoomAName, RoomAValue to MergedFile
+      readA()
+   endif
+   CheckBoth()
+return
+ 
+allDone()
+   close RoomAFile
+   close RoomBFile
+   close MergedFile
+return 
